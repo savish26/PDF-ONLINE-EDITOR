@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* AxiomPDF High-Tech Dark Palette */
+    --background: 222 35% 6%;
+    --foreground: 210 20% 88%;
+    --card: 220 28% 9%;
+    --card-foreground: 210 20% 88%;
+    --popover: 220 28% 9%;
+    --popover-foreground: 210 20% 88%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 222 35% 6%;
+    --secondary: 220 22% 13%;
+    --secondary-foreground: 195 60% 75%;
+    --muted: 220 22% 13%;
+    --muted-foreground: 215 15% 50%;
+    --accent: 195 100% 60%;
+    --accent-foreground: 222 35% 6%;
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 16%;
+    --input: 220 22% 13%;
+    --ring: 195 100% 50%;
+
+    --chart-1: 195 100% 50%;
+    --chart-2: 160 80% 45%;
+    --chart-3: 265 70% 60%;
+    --chart-4: 35 95% 55%;
+    --chart-5: 0 80% 55%;
+
+    --sidebar: 220 28% 8%;
+    --sidebar-foreground: 210 20% 80%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 222 35% 6%;
+    --sidebar-accent: 220 22% 13%;
+    --sidebar-accent-foreground: 195 60% 75%;
+    --sidebar-border: 220 20% 15%;
+    --sidebar-ring: 195 100% 50%;
+
+    /* Fonts */
+    --font-sans: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Shadows */
+    --shadow-2xs: 0 1px 2px hsl(0 0% 0% / 0.5);
+    --shadow-xs: 0 2px 4px hsl(0 0% 0% / 0.4);
+    --shadow-sm: 0 2px 8px hsl(0 0% 0% / 0.5);
+    --shadow: 0 4px 12px hsl(0 0% 0% / 0.5);
+    --shadow-md: 0 6px 20px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 8px 30px hsl(0 0% 0% / 0.6);
+    --shadow-xl: 0 12px 40px hsl(0 0% 0% / 0.6);
+    --shadow-2xl: 0 20px 60px hsl(0 0% 0% / 0.8);
+
+    /* Custom AxiomPDF tokens */
+    --cyan: 195 100% 50%;
+    --cyan-dim: 195 80% 35%;
+    --cyan-glow: 0 0 20px hsl(195 100% 50% / 0.4);
+    --panel-bg: 220 28% 8%;
+    --toolbar-bg: 222 35% 5%;
+
+    --tracking-normal: 0em;
+    --spacing: 0.25rem;
+    --radius: 0.375rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), sans-serif;
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* High-tech custom utilities */
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+.glow-cyan {
+  box-shadow: var(--cyan-glow);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 12px hsl(195 100% 50% / 0.7);
+}
+
+.border-cyan-glow {
+  border-color: hsl(195 100% 50%);
+  box-shadow: 0 0 8px hsl(195 100% 50% / 0.3);
+}
+
+.bg-panel {
+  background-color: hsl(var(--panel-bg));
+}
+
+.bg-toolbar {
+  background-color: hsl(var(--toolbar-bg));
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(220 28% 8%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(220 20% 20%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(195 100% 50% / 0.5);
+}
+
+/* Grid pattern background */
+.bg-grid {
+  background-image:
+    linear-gradient(hsl(220 20% 16% / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(220 20% 16% / 0.4) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scan line effect */
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    hsl(0 0% 0% / 0.03) 2px,
+    hsl(0 0% 0% / 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* Tool button active state */
+.tool-active {
+  background: hsl(195 100% 50% / 0.15) !important;
+  border-color: hsl(195 100% 50%) !important;
+  color: hsl(195 100% 50%) !important;
+}
+
+/* Drag handle */
+.drag-handle {
+  cursor: grab;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Page thumbnail */
+.page-thumb {
+  transition: all 0.2s ease;
+}
+
+.page-thumb:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 12px hsl(195 100% 50% / 0.3);
+}
+
+.page-thumb.selected {
+  border-color: hsl(195 100% 50%);
+  box-shadow: 0 0 12px hsl(195 100% 50% / 0.4);
+}
+
+/* Animate in */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+/* Text overlay — used for both new text and existing-text edits */
+.text-overlay {
+  cursor: text;
+  min-width: 40px;
+  min-height: 20px;
+  outline: none;
+  border: 1px dashed hsl(195 100% 50% / 0.5);
+  background: hsl(195 100% 50% / 0.05);
+  padding: 2px 4px;
+}
+
+.text-overlay:focus {
+  border-color: hsl(195 100% 50%);
+  box-shadow: 0 0 8px hsl(195 100% 50% / 0.3);
+}
+
+/* Vibe-edit inline textarea — blends into the PDF canvas */
+.vibe-edit-input {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid hsl(195 100% 50% / 0.5);
+  outline: none;
+  padding: 0;
+  margin: 0;
+  resize: none;
+  overflow: hidden;
+  caret-color: hsl(195 100% 50%);
+}
+
+.vibe-edit-input:focus {
+  border-bottom-color: hsl(195 100% 50%);
+  box-shadow: 0 2px 0 -1px hsl(195 100% 50% / 0.3);
+}
+
+/* Existing text hit area glow on hover */
+.text-hit-area:hover {
+  background: hsl(195 100% 50% / 0.08);
+  outline: 1px solid hsl(195 100% 50% / 0.25);
+  border-radius: 2px;
+  cursor: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
